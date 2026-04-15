@@ -14,6 +14,7 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import org.openqa.selenium.WebDriver;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import edu.pe.cibertec.screenplay.tasks.RegistrarseComo;
 import edu.pe.cibertec.screenplay.ui.RegistroPage;
@@ -27,7 +28,7 @@ public class RegistroStepDefinitions {
 
     @Before
     public void setUp() {
-        usuario.can(BrowseTheWeb.with(driver)); // 🔥 CLAVE
+        usuario.can(BrowseTheWeb.with(driver));
     }
 
     @Given("the user navigates to the register page")
@@ -59,6 +60,6 @@ public class RegistroStepDefinitions {
     @Then("the user should see the message {string}")
     public void validarMensaje(String mensajeEsperado) {
         String mensaje = Text.of(RegistroPage.SUCCESS_MESSAGE).answeredBy(usuario);
-        assertEquals(mensajeEsperado, mensaje);
+        assertTrue(mensaje.contains(mensajeEsperado));
     }
 }

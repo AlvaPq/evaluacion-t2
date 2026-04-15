@@ -29,10 +29,12 @@ public class RegistrarseComo implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
+        String correoUnico = "test" + System.currentTimeMillis() + "@mail.com";
+
         actor.attemptsTo(
                 Enter.theValue(nombre).into(RegistroPage.FIRST_NAME),
                 Enter.theValue(apellido).into(RegistroPage.LAST_NAME),
-                Enter.theValue(email).into(RegistroPage.EMAIL),
+                Enter.theValue(correoUnico).into(RegistroPage.EMAIL),
                 Enter.theValue(telefono).into(RegistroPage.TELEPHONE),
                 Enter.theValue(password).into(RegistroPage.PASSWORD),
                 Enter.theValue(password).into(RegistroPage.CONFIRM_PASSWORD)
